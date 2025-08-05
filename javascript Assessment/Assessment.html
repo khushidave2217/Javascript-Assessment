@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b1121;
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #todoInput {
+            padding: 15px;
+            width: 200px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        #addBtn {
+            padding: 10px 20px;
+            margin-left: 10px;
+            background-color: #f4ae7c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            background-color: #f5f8fc;
+            margin-top: 20px;
+            list-style: none;
+            padding: 0;
+            border-radius: 5px;
+        }
+
+        ul li {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input type="todoinput" name="text" placeholder="Add New Todo....">
+        <button id="addBtn">Add</button>
+
+        <ul id="todolist">
+            <li>Read a Book</li>
+            <li>Lunch with Caro</li>
+            <li>Feed the dog</li>
+        </ul>
+    </div>
+    <script>
+      // Select required elements
+const todoInput = document.getElementById("todoInput");
+const addBtn = document.getElementById("addBtn");
+const todoList = document.getElementById("todoList");
+
+// add click event listener on button
+addBtn.addEventListener("click", function () {
+
+    // get value from input field
+    const newTodo = todoInput.value.trim();
+
+    // if input is not empty then create a new <li>
+    if (newTodo !== "") {
+        const li = document.createElement("li");  // create <li> element
+        li.textContent = newTodo;                // set its text to input value
+        todoList.appendChild(li);               // add the <li> to <ul>
+
+        todoInput.value = "";  // clear input field
+    } else {
+        alert("Please enter a todo first!");
+    }
+});
+
+    </script>
+</body>
+
+</html>
